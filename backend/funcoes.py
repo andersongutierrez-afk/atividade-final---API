@@ -59,6 +59,7 @@ def atualizar_preço_e_quantidade(id_produto, novo_preço=None, nova_quantidade=
         finally:
             conexao.close()
 
+
 #função de exluir produto
 def excluir_produto(id_produto):
     conexao = conectar_banco()
@@ -80,7 +81,22 @@ def excluir_produto(id_produto):
 
         finally:
             conexao.close()
-            
 
+#Função de Mostrar valor total em estoque
+def valor_total():
+    conexao = conectar_banco()
+    if conexao:
+        try:
+            cursor = conexao.cursor()
+            cursor.execute("""
+                SELECT SUM (preco * quantidade) FROM produtos
+            """)
+            total = cursor.fetchall()[0]
+            return total
+        except Exception as erro:
+            return f"Não é possivel mostrar o valor total"
+        finally:
+            conexao.close()
 
+#print(valor_total())          
 
