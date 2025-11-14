@@ -34,4 +34,32 @@ def listar_todos():
             conexao.close()
 
 
+#Função de atualizar preço e quantidade
+
+def atualizar_preço_e_quantidade(id_produto, novo_preço=None, nova_quantidade=None):
+    conexao = conectar_banco()
+    if conexao:
+        try:
+            cursor = conexao.cursor()
+
+            #atualizar apenas o preço
+            if novo_preço is not None:
+                cursor.execute(""" UPDATE produto set preço= ? WHERE id = ? """, (novo_preço, id_produto))
+
+            #atualizar apenas a quantidade
+            if nova_quantidade is not None:
+                cursor.execute("""UPDATE produtos SET quantidade = ?  WHERE id = ?""", (nova_quantidade, id_produto))
+
+            conexao.commit()
+            print("produto atualizado com sucesso!")
+
+        except Exception as erro:
+            print(f"Erro ao atualizar: {erro}")
+
+        finally:
+            conexao.close()
+
+
+
+
 
