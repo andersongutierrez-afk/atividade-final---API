@@ -17,6 +17,8 @@ def cadastrar_produto(nome, categoria, preco, quantidade):
         finally:
             conexao.close()
 
+#cadastrar_produto("Bomba Nuclear", "Destruição em massa", 1996.50, 1)
+
 #Função de listar tudo
 def listar_todos():
     conexao = conectar_banco()
@@ -33,70 +35,60 @@ def listar_todos():
         finally:
             conexao.close()
 
+#dados = listar_todos()
+#print(dados)
 
-#Função de atualizar preço e quantidade
-
-def atualizar_preço_e_quantidade(id_produto, novo_preço=None, nova_quantidade=None):
+#Função de atualizar o preço
+def atualizar_preco(id_produto, novo_preco):
     conexao = conectar_banco()
     if conexao:
         try:
             cursor = conexao.cursor()
-
-            #atualizar apenas o preço
-            if novo_preço is not None:
-                cursor.execute(""" UPDATE produto set preço= ? WHERE id = ? """, (novo_preço, id_produto))
-
-            #atualizar apenas a quantidade
-            if nova_quantidade is not None:
-                cursor.execute("""UPDATE produtos SET quantidade = ?  WHERE id = ?""", (nova_quantidade, id_produto))
-
+            cursor.execute(
+                "UPDATE produtos SET preco = %s WHERE id = %s",
+                (novo_preco, id_produto)
+            )
             conexao.commit()
-            print("produto atualizado com sucesso!")
-
+            return "Preço atualizado com sucesso!"
         except Exception as erro:
-            print(f"Erro ao atualizar: {erro}")
-
+            return f"Erro ao tentar atualizar: {erro}"
         finally:
             conexao.close()
 
+#atualizar_preco(1, 1973.50)
 
-#função de exluir produto
-def excluir_produto(id_produto):
+#Função de deletar
+def deletar(id_produto):
     conexao = conectar_banco()
     if conexao:
         try:
             cursor = conexao.cursor()
-            cursor.execute("""DELETE FROM produtos WHERE id = ? """, (id_produto))
-
+            cursor.execute("""
+                DELETE FROM produtos WHERE id = %s 
+            """, (id_produto))
             conexao.commit()
-
-            #verificar se algo foi apagado
-            if cursor.rowcount > 0:
-                print("produto excluido com sucesso!")
-            else:
-                print("nenhum produto encontrado com esse id.")
-
+            return f"Produto deletado com sucesso!"
         except Exception as erro:
-            print(f"erro ao excluir: {erro} ")
-
+            return f"Erro ao tentar deletar o produto: {erro}"
         finally:
             conexao.close()
 
-#Função de Mostrar valor total em estoque
+#deletar(1)
+
+#Função de Mostrar o valor total em estoque
 def valor_total():
     conexao = conectar_banco()
     if conexao:
         try:
             cursor = conexao.cursor()
             cursor.execute("""
-                SELECT SUM (preco * quantidade) FROM produtos
+                SELECT SUM(preco * quantidade) FROM produtos
             """)
-            total = cursor.fetchall()[0]
+            total = cursor.fetchone()[0]
             return total
         except Exception as erro:
-            return f"Não é possivel mostrar o valor total"
+            return f"Não foi possivel mostrar o valor total"
         finally:
             conexao.close()
 
-#print(valor_total())          
-
+#print(valor_total())
