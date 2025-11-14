@@ -17,4 +17,21 @@ def cadastrar_produto(nome, categoria, preco, quantidade):
         finally:
             conexao.close()
 
+#Função de listar tudo
+def listar_todos():
+    conexao = conectar_banco()
+    if conexao:
+        try:
+            cursor = conexao.cursor()
+            cursor.execute(
+                """SELECT * FROM produtos"""
+            )
+            resultado = cursor.fetchall()
+            return resultado
+        except Exception as erro:
+            print(f"Erro ao listar {erro}")
+        finally:
+            conexao.close()
+
+
 
