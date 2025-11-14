@@ -59,7 +59,28 @@ def atualizar_preço_e_quantidade(id_produto, novo_preço=None, nova_quantidade=
         finally:
             conexao.close()
 
+#função de exluir produto
+def excluir_produto(id_produto):
+    conexao = conectar_banco()
+    if conexao:
+        try:
+            cursor = conexao.cursor()
+            cursor.execute("""DELETE FROM produtos WHERE id = ? """, (id_produto))
 
+            conexao.commit()
+
+            #verificar se algo foi apagado
+            if cursor.rowcount > 0:
+                print("produto excluido com sucesso!")
+            else:
+                print("nenhum produto encontrado com esse id.")
+
+        except Exception as erro:
+            print(f"erro ao excluir: {erro} ")
+
+        finally:
+            conexao.close()
+            
 
 
 
